@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex RolePlay (AXRP)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#08090b;color:#e9ebee;font:17px/1.6 Barlow,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Barlow Condensed',sans-serif;line-height:1.05}
+h1{font-size:clamp(3.6rem,15vw,9rem)} h2{font-size:2.8rem;margin-bottom:20px} h3{font-size:1.5rem}
+a{color:inherit}
+header{position:sticky;top:0;background:#08090bd9;backdrop-filter:blur(12px);border-bottom:1px solid #23262c;z-index:2}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+.logo{font-size:1.8rem;text-decoration:none;border:2px solid;padding:2px 10px}
+nav{display:none;flex-wrap:wrap;gap:4px 18px;padding:0 20px 14px} nav.open{display:flex}
+nav a{text-decoration:none;color:#9aa0aa;padding:6px 0} nav a.on{color:#fff;border-bottom:2px solid #fff}
+@media(min-width:900px){#menu{display:none}nav{display:flex;justify-content:center}}
+main{max-width:1000px;margin:auto;padding:48px 20px;min-height:70vh}
+.stripe{height:10px;margin:28px 0;background:repeating-linear-gradient(115deg,#e9ebee 0 24px,transparent 24px 48px)}
+.btn{display:inline-block;font:600 1rem Barlow,sans-serif;padding:12px 22px;border:1px solid #e9ebee;background:none;color:#fff;text-decoration:none;cursor:pointer;margin:6px 8px 6px 0;transition:.2s}
+.btn.main,.btn:hover{background:#fff;color:#000}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.box,details{background:#ffffff0a;border:1px solid #23262c;padding:18px}
+details{margin-bottom:8px} summary{cursor:pointer;font-weight:600}
+input,textarea{width:100%;padding:12px;background:#111318;border:1px solid #343841;color:#fff;font:inherit;margin:4px 0 14px}
+:invalid.touched{border-color:#ff7b7b}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 18px;opacity:0;pointer-events:none;transition:.3s;z-index:3}
+#toast.show{opacity:1}
+footer{border-top:1px solid #23262c;padding:24px;text-align:center;color:#9aa0aa}
+</style></head><body>
+<header><div class="bar"><a class="logo" href="#home">AXRP</a><button class="btn" id="menu">Menu</button></div><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer>Apex RolePlay. Komunitní projekt, není oficiálně spojen s Roblox ani Emergency Hamburg.</footer>
+<div id="toast" role="status"></div>
+<script>
+/* === UPRAV SI OBSAH TADY === */
+const DISCORD='https://discord.gg/5TtFspWAwz', CODE='5TtFspWAwz',
+GAME='https://www.roblox.com/games/7711635737/Emergency-Hamburg';
+const NEWS=[['27. 12. 2026','Nový web AXRP','Spouštíme první verzi našeho webu.']];
+const DEPS=[['Policie','Hlídky, dopravní kontroly, vyšetřování a zásahy.'],['Hasiči','Požáry, vyprošťování a technická pomoc.'],['Záchranná služba','Ošetření a převoz zraněných.'],['Civilisté','Zaměstnání, podnikání a běžný život ve městě.']];
+const RULES=[['Respekt','Chovej se slušně. Urážky, šikana a diskriminace jsou zakázány.'],['FailRP','Jednej realisticky, tak jak by se choval skutečný člověk.'],['RDM a VDM','Nezabíjej a nesrážej hráče bez RP důvodu.'],['NLR','Po smrti si nepamatuješ předchozí situaci a nevracíš se na místo.'],['Metagaming','Informace mimo hru nesmíš používat ve hře.'],['Powergaming','Nevynucuj akce, na které druhý hráč nemůže reagovat.'],['Cheaty','Exploity a zneužívání chyb vedou k banu.']];
+const ROLES=[
+['Hlavní vedení',['Hl. Majitel','Zástupce Hl. Majitele','Sp. Majitel','Zástupce Sp. Majitele']],
+['Management serveru',['Hl. Management','Zástupce Hl. Managementu','Management']],
+['Vedení serveru',['Hlavní Administrátor','Hlavní Helper','Hlavní Koordinátor Serveru']],
+['Administrátoři',['Zástupce Hlavního Administrátora','Ultra Administrátor','Mega Administrátor','Dobrý Administrátor','Administrátor','Administrátor Junior']],
+['Helpeři',['Ultra Helper','Mega Helper','Dobrý Helper','Helper','Helper Junior']],
+['Komunitní role',['VIP Člen','Člen','Premium']],
+['Složky',['PD','HZS','ZZS']]];
+/* === KONEC OBSAHU === */
+
+const h=(t,b)=>`<h2>${t}</h2>${b}`;
+const cards=a=>`<div class="grid">${a.map(([t,d])=>`<div class="box"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`;
+const news=()=>NEWS.map(([d,t,x])=>`<div class="box"><small>${d}</small><h3>${t}</h3><p>${x}</p></div>`).join('');
+const join=`<a class="btn main" href="${DISCORD}" target="_blank" rel="noopener">Připojit se na Discord</a><button class="btn" data-copy="${DISCORD}">Zkopírovat pozvánku</button>`;
+const Q=['Discord uživatelské jméno','Věk','Zkušenosti s administrací','Předchozí zkušenosti s RolePlay','Proč se chceš přidat do A-Teamu?','Kolik času můžeš věnovat serveru?','Jak bys řešil konfliktní situaci?','Co můžeš AXRP nabídnout?'];
+const PAGES={
+home:['Domů',()=>`<h1>APEX<br>ROLEPLAY</h1><div class="stripe"></div><h3>Your story. Your role. Your legacy.</h3><p>Československá RolePlay komunita v Emergency Hamburg.</p>${join}<a class="btn" href="${GAME}" target="_blank" rel="noopener">Hrát Emergency Hamburg</a><div class="grid"><div class="box"><h2 id="all">…</h2>členů na Discordu</div><div class="box"><h2 id="on">…</h2>právě online</div></div><h2>Novinky</h2>${news()}`],
+about:['O nás',()=>h('O nás','<p>Apex RolePlay je československá komunita zaměřená na realistické hraní. Naším cílem je místo, kde má každá role smysl.</p>'+cards([['Realistický RP','Situace, které dávají smysl a mají následky.'],['Státní složky','Organizované jednotky s jasným velením.'],['Civilní život','Práce, podnikání a vlastní příběh.'],['Aktivní vedení','Vedení a A-Team pomáhají hráčům.'],['Hodnosti','Vlastní systém kariérního postupu.'],['Akce','Pravidelné události pro celou komunitu.']]))],
+rules:['Pravidla',()=>h('Pravidla','<p>Návrh, který musí schválit vedení.</p><input id="q" type="search" placeholder="Hledat v pravidlech" aria-label="Hledat v pravidlech">'+RULES.map(([t,d])=>`<details><summary>${t}</summary><p>${d}</p></details>`).join('')+'<p id="none" hidden>Nic nenalezeno. Zkus jiné slovo.</p>')],
+team:['Tým',()=>h('Tým','<div id="team">Načítám…</div>')],
+departments:['Složky',()=>h('Složky',cards(DEPS))],
+ranks:['Hodnosti',()=>h('Hodnosti',cards(ROLES.map(([g,l])=>[g,l.join('<br>')])))],
+recruitment:['Nábor',()=>h('Nábor do A-Teamu','<p>Po vyplnění se přihláška <b>zkopíruje</b>. Web ji sám neodesílá, vlož ji do ticketu na Discordu.</p><form id="f">'+Q.map((q,i)=>`<label>${q}${i==1?'<input type="number" min="10" max="99" required>':i?'<textarea rows="3" required></textarea>':'<input required minlength="2">'}</label>`).join('')+'<button class="btn main">Zkopírovat přihlášku</button></form><div id="done"></div>')],
+news:['Novinky',()=>h('Novinky',news())],
+partnerships:['Partnerství',()=>h('Partnerství','<p>Zatím nemáme zveřejněné partnery. O spolupráci požádej přes Discord: uveď název projektu, odkaz, počet členů a svůj návrh.</p>'+join)],
+contact:['Kontakt',()=>h('Kontakt','<p>Nejrychleji nás zastihneš na Discordu.</p>'+join)]
+};
+const $=s=>document.querySelector(s);
+let timer;
+function toast(t){const e=$('#toast');e.textContent=t;e.className='show';clearTimeout(timer);timer=setTimeout(()=>e.className='',2500)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Zkopírováno');return true}catch{toast('Kopírování se nepovedlo');return false}}
+async function stats(){try{const r=await fetch(`https://discord.com/api/v10/invites/${CODE}?with_counts=true`);if(!r.ok)throw 0;const d=await r.json();for(const[id,n]of[['all',d.approximate_member_count],['on',d.approximate_presence_count]]){let i=0;const s=()=>{const e=$('#'+id);if(!e)return;e.textContent=Math.round(n*++i/30);if(i<30)requestAnimationFrame(s)};s()}}catch{for(const id of['all','on'])if($('#'+id))$('#'+id).textContent='–'}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+async function team(){let d={};try{const r=await fetch('team.json?'+Date.now());if(r.ok)d=await r.json()}catch{}
+const e=$('#team');if(!e)return;
+e.innerHTML=ROLES.slice(0,5).map(([g,l])=>`<h3>${g}</h3>`+l.map(n=>`<details><summary>${n} (${(d[n]||[]).length})</summary><p>${(d[n]||[]).map(esc).join(', ')||'Zatím nikdo'}</p></details>`).join('')).join('')}
+function render(){
+const k=location.hash.slice(1)||'home';
+$('#app').innerHTML=PAGES[k]?PAGES[k][1]():h('404','<p>Tahle stránka neexistuje.</p><a class="btn" href="#home">Zpět domů</a>');
+$('#nav').innerHTML=Object.entries(PAGES).map(([i,[n]])=>`<a href="#${i}" class="${i==k?'on':''}">${n}</a>`).join('');
+$('#nav').className='';scrollTo(0,0);
+if(k=='home')stats();if(k=='team')team();
+if($('#q'))$('#q').oninput=e=>{let c=0;document.querySelectorAll('details').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!d.hidden)c++});$('#none').hidden=c>0};
+if($('#f')){
+$('#f').addEventListener('invalid',e=>e.target.classList.add('touched'),true);
+$('#f').onsubmit=async e=>{e.preventDefault();const t='Přihláška do A-Teamu\n\n'+[...e.target.querySelectorAll('input,textarea')].map((x,i)=>Q[i]+': '+x.value.trim()).join('\n');const ok=await copy(t);$('#done').innerHTML=`<div class="box"><h3>${ok?'Přihláška zkopírována, ještě ji pošli':'Zkopíruj text ručně'}</h3><textarea rows="10" readonly></textarea><a class="btn main" href="${DISCORD}" target="_blank" rel="noopener">Otevřít Discord</a></div>`;$('#done textarea').value=t}}
+}
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+document.addEventListener('click',e=>{const c=e.target.dataset.copy;if(c)copy(c)});
+addEventListener('hashchange',render);render();
+</script></body></html>
