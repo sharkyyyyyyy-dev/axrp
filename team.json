@@ -6,9 +6,7 @@
     "SHARKYY",
     "𝟱𝗫𝗞𝗔𝗥𝗟𝗜𝗫!"
   ],
-  "Sp. Majitel": [
-    "RZX_PETERKO"
-  ],
+  "Sp. Majitel": [],
   "Hlavní Helper": [
     "𝟱𝗫𝗞𝗔𝗥𝗟𝗜𝗫!"
   ],
@@ -28,7 +26,6 @@
   "Zástupce Sp. Majitele": [],
   "Mega Administrátor": [],
   "Ultra Administrátor": [
-    "RZX_PETERKO",
     "SHARKYY"
   ],
   "Management": [
@@ -38,13 +35,11 @@
     "Rohlik_cz"
   ],
   "Hlavní Koordinátor Serveru": [
-    "RZX_PETERKO",
     "SHARKYY",
     "𝟱𝗫𝗞𝗔𝗥𝗟𝗜𝗫!"
   ],
   "Dobrý Helper": [],
   "Ultra Helper": [
-    "RZX_PETERKO",
     "SHARKYY"
   ]
 }
